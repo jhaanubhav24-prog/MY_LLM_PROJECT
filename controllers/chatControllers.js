@@ -87,6 +87,7 @@ export const createChat = async(req,res)=>{
             userId:req.userId,
             model
         })
+            // hume chat object {} mila chats._id se id  
 
          res.status(201).json({
             chatId: chats._id,
