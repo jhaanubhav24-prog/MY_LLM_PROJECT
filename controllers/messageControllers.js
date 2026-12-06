@@ -86,7 +86,7 @@ export const sendMessage = async (req,res)=>{
              });
             }
 
-            // jo chat id mila vo usse user ka hai ki nahi
+            // jo chat id mila vo usse user ka hai ki nahi agar chatID hai to chat Varibale mein  use ID ke corresponding chat object assign... kar rahe hai...
             chat = await Chat.findOne({
                 _id:chatId,
                 userId:req.user._id
@@ -110,7 +110,8 @@ export const sendMessage = async (req,res)=>{
                 message: "Model is required for new chat"
               });
             }
-        
+
+            // agar nahi hai to naya Chat create karke chat varible mein assign kar rahe hai isliye hum let chat; banaya....
             chat = await Chat.create({
               userId: req.user._id,
               model,
